@@ -40,6 +40,17 @@ textarea {
   font: inherit;
 }
 
+.app-shell .table tbody tr.near-expiry-row,
+.app-shell .table.table-hover tbody tr.near-expiry-row:hover {
+  --bs-table-bg: #fdecec;
+  --bs-table-accent-bg: #fdecec;
+  background-color: #fdecec !important;
+}
+
+.app-shell .table tbody tr.near-expiry-row td {
+  background-color: transparent;
+}
+
 @media (max-width: 767.98px) {
   body {
     background: #f8f9fa;

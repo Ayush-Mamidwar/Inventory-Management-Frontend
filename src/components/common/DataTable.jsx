@@ -5,6 +5,7 @@ export default function DataTable({
   columns,
   rows,
   rowKey,
+  rowClassName,
   emptyMessage = "No records to display.",
   renderModal,
 }) {
@@ -90,6 +91,7 @@ export default function DataTable({
                     }
                   }}
                   style={{ cursor: "pointer" }}
+                  className={rowClassName ? rowClassName(row) : ""}
                 >
                   {columns.map((column) => (
                     <td

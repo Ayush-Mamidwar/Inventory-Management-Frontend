@@ -19,6 +19,28 @@ export default function Inventory({ products, runAction, createProduct, updatePr
 
   const filtered = useMemo(() => products.filter((p) => p.name.toLowerCase().includes(search.toLowerCase())), [products, search]);
 
+  const hasNearExpiryStock = (product) => {
+    if (!Array.isArray(product.billItems)) return false;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const in15Days = new Date(today);
+    in15Days.setDate(in15Days.getDate() + 15);
+
+    return product.billItems.some((item) => {
+      if (!item.expiryDate) return false;
+      const remaining = Number(item.remainingQuantity);
+      if (!Number.isFinite(remaining) || remaining <= 0) return false;
+
+      const expiry = new Date(item.expiryDate);
+      if (Number.isNaN(expiry.getTime())) return false;
+      expiry.setHours(0, 0, 0, 0);
+
+      return expiry >= today && expiry <= in15Days;
+    });
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     setSaving(true);
@@ -99,7 +121,12 @@ export default function Inventory({ products, runAction, createProduct, updatePr
             </div>
           </div>
         </div>
-        <DataTable columns={columns} rows={filtered} emptyMessage="No products found. Add your first product to get started." />
+        <DataTable
+          columns={columns}
+          rows={filtered}
+          rowClassName={(product) => hasNearExpiryStock(product) ? "near-expiry-row" : ""}
+          emptyMessage="No products found. Add your first product to get started."
+        />
       </section>
     </>
   );
