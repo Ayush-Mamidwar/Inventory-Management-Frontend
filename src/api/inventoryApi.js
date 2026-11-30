@@ -38,4 +38,19 @@ export const inventoryApi = {
     }),
   recordUsage: (payload) =>
     request("/usage", { method: "POST", body: JSON.stringify(payload) }),
+  getExpenseCategories: () => request("/expense-categories"),
+  createExpenseCategory: (payload) =>
+    request("/expense-categories", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  getExpenses: ({ date, categoryId } = {}) => {
+    const params = new URLSearchParams();
+    if (date) params.set("date", date);
+    if (categoryId) params.set("categoryId", categoryId);
+    const query = params.toString();
+    return request(`/expenses${query ? `?${query}` : ""}`);
+  },
+  createExpense: (payload) =>
+    request("/expenses", { method: "POST", body: JSON.stringify(payload) }),
 };

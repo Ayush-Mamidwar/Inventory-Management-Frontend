@@ -3,6 +3,7 @@ const links = [
   { id: "inventory", label: "Inventory", icon: "bi-box-seam" },
   { id: "bills", label: "View bills", icon: "bi-receipt" },
   { id: "usage", label: "Daily usage", icon: "bi-clipboard-check" },
+  { id: "expenses", label: "Daily expenses", icon: "bi-wallet2" },
   { id: "reports", label: "Reports", icon: "bi-graph-up-arrow" },
 ];
 

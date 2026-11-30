@@ -18,6 +18,7 @@ import Dashboard from "./pages/Dashboard";
 import Inventory from "./pages/Inventory";
 import Bills from "./pages/Bills";
 import DailyUsage from "./pages/DailyUsage";
+import Expenses from "./pages/Expenses";
 import Reports from "./pages/Reports";
 
 export default function App() {
@@ -27,6 +28,8 @@ export default function App() {
   const [products, setProducts] = useState([]);
   const [bills, setBills] = useState([]);
   const [usage, setUsage] = useState([]);
+  const [expenseCategories, setExpenseCategories] = useState([]);
+  const [expenses, setExpenses] = useState([]);
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -45,15 +48,19 @@ export default function App() {
     setError("");
 
     try {
-      const [productRows, billRows, usageRows] = await Promise.all([
+      const [productRows, billRows, usageRows, categoryRows, expenseRows] = await Promise.all([
         inventoryApi.getProducts(),
         inventoryApi.getBills(),
         inventoryApi.getUsage(),
+        inventoryApi.getExpenseCategories(),
+        inventoryApi.getExpenses(),
       ]);
 
       setProducts(productRows);
       setBills(billRows);
       setUsage(usageRows);
+      setExpenseCategories(categoryRows);
+      setExpenses(expenseRows);
     } catch (err) {
       setError(err.message || "Could not load data from the API.");
     } finally {
@@ -88,6 +95,7 @@ export default function App() {
     "/inventory": "inventory",
     "/bills": "bills",
     "/usage": "usage",
+    "/expenses": "expenses",
     "/reports": "reports",
   };
 
@@ -99,6 +107,7 @@ export default function App() {
       inventory: "/inventory",
       bills: "/bills",
       usage: "/usage",
+      expenses: "/expenses",
       reports: "/reports",
     };
 
@@ -111,6 +120,8 @@ export default function App() {
     products,
     bills,
     usage,
+    expenseCategories,
+    expenses,
     runAction,
   };
 
@@ -175,6 +186,17 @@ export default function App() {
               <DailyUsage
                 {...sharedProps}
                 recordUsage={inventoryApi.recordUsage}
+              />
+            }
+          />
+
+          <Route
+            path="/expenses"
+            element={
+              <Expenses
+                {...sharedProps}
+                createExpenseCategory={inventoryApi.createExpenseCategory}
+                createExpense={inventoryApi.createExpense}
               />
             }
           />
